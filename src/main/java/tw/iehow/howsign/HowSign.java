@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import tw.iehow.howsign.commands.SignCommand;
 import tw.iehow.howsign.commands.VIPCommand;
+import tw.iehow.howsign.util.RemainingTime;
 
 import java.sql.Connection;
 
@@ -30,7 +31,6 @@ public class HowSign implements ModInitializer {
 			statement.executeUpdate("CREATE TABLE IF NOT EXISTS sign_data (uuid TEXT PRIMARY KEY, last_sign_time INTEGER, sign_count INTEGER DEFAULT 0, player_id TEXT, remind_enabled INTEGER DEFAULT 1, last_sign_date TEXT DEFAULT '', daily_sign_count INTEGER DEFAULT 0)");
 			statement.close();
 		} catch (SQLException e) {
-			e.printStackTrace();
 		}
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
@@ -40,7 +40,7 @@ public class HowSign implements ModInitializer {
 
 		Placeholders.register(Identifier.of("how", "sign"), (ctx, arg) -> {
 			if (!ctx.hasPlayer()) return PlaceholderResult.invalid("No player!");
-			return PlaceholderResult.value(SignCommand.getRemainingTime(ctx.player()));
+			return PlaceholderResult.value(RemainingTime.get(ctx.player()));
 		});
 
 		LOGGER.info("HowSign Load Successfully.");
