@@ -1,4 +1,4 @@
-package tw.iehow.howsign;
+package tw.iehow.howsign.commands;
 
 import com.gmail.sneakdevs.diamondeconomy.DiamondUtils;
 import com.gmail.sneakdevs.diamondeconomy.sql.DatabaseManager;
@@ -102,10 +102,7 @@ public class VIPCommand {
             }
 
             long addedMinutes = amount * 43500L;
-            user.data().add(
-                    InheritanceNode.builder(vipType)
-                            .expiry(addedMinutes + existingExpiryMinutes, TimeUnit.MINUTES)
-                            .build()
+            user.data().add(InheritanceNode.builder(vipType).expiry(addedMinutes + existingExpiryMinutes, TimeUnit.MINUTES).build()
             );
             LuckPermsProvider.get().getUserManager().saveUser(user);
         });

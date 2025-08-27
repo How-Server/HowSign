@@ -8,6 +8,9 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import tw.iehow.howsign.commands.SignCommand;
+import tw.iehow.howsign.commands.VIPCommand;
+
 import java.sql.Connection;
 
 

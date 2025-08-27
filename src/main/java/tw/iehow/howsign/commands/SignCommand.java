@@ -1,4 +1,4 @@
-package tw.iehow.howsign;
+package tw.iehow.howsign.commands;
 
 import com.gmail.sneakdevs.diamondeconomy.DiamondUtils;
 import com.gmail.sneakdevs.diamondeconomy.sql.DatabaseManager;
@@ -9,6 +9,7 @@ import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import tw.iehow.howsign.HowSign;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
