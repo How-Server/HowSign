@@ -33,15 +33,13 @@ public class VIPCommand {
                         .then(CommandManager.argument("type", StringArgumentType.word())
                                 .suggests((context, builder) -> {
                                     builder.suggest("v1000").suggest("v500").suggest("v200");
-                                    return builder.buildFuture();
-                                })
-                                .then(CommandManager.argument("amount", IntegerArgumentType.integer())
-                                        .executes(context -> applyVIP(
-                                                context.getSource(),
-                                                GameProfileArgumentType.getProfileArgument(context, "playerID"),
-                                                StringArgumentType.getString(context, "type"),
-                                                IntegerArgumentType.getInteger(context, "amount"))
-                                        ))
+                                    return builder.buildFuture();})
+                        .then(CommandManager.argument("amount", IntegerArgumentType.integer())
+                                .executes(context -> applyVIP(
+                                        context.getSource(),
+                                        GameProfileArgumentType.getProfileArgument(context, "playerID"),
+                                        StringArgumentType.getString(context, "type"),
+                                        IntegerArgumentType.getInteger(context, "amount"))))
                         )
                 )
         );
@@ -97,13 +95,10 @@ public class VIPCommand {
                 }
             }
 
-            if (!vipType.equals("vip200")) {
-                user.data().add(InheritanceNode.builder("vipoutdated").build());
-            }
+            if (!vipType.equals("vip200")) user.data().add(InheritanceNode.builder("vipoutdated").build());
 
             long addedMinutes = amount * 43500L;
-            user.data().add(InheritanceNode.builder(vipType).expiry(addedMinutes + existingExpiryMinutes, TimeUnit.MINUTES).build()
-            );
+            user.data().add(InheritanceNode.builder(vipType).expiry(addedMinutes + existingExpiryMinutes, TimeUnit.MINUTES).build());
             LuckPermsProvider.get().getUserManager().saveUser(user);
         });
     }
