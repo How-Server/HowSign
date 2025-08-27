@@ -3,7 +3,7 @@
   "package": "tw.iehow.howsign.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "CommandManager",
+    "BlockInvalidPlayer",
     "JoinTeam"
   ],
   "injectors": {
