@@ -4,7 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BlockInvalidPlayer",
-    "JoinTeam"
+    "AutoJoinTeam"
   ],
   "injectors": {
     "defaultRequire": 1

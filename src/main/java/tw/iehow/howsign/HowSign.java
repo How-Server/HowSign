@@ -39,10 +39,10 @@ public class HowSign implements ModInitializer {
 			if (!ctx.hasPlayer()) return PlaceholderResult.invalid("No player!");
 			return PlaceholderResult.value(SignCommand.getRemainingTime(ctx.player()));
 		});
-		LOGGER.info("Load Successfully.");
+
+		LOGGER.info("HowSign Load Successfully.");
 	}
 	public static Connection getConnection() throws SQLException {
 		return DriverManager.getConnection("jdbc:sqlite:howsign.db");
 	}
-
 }
