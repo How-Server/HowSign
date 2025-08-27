@@ -36,7 +36,7 @@ public class VIPCommand {
                                     return builder.buildFuture();
                                 })
                                 .then(CommandManager.argument("amount", IntegerArgumentType.integer())
-                                        .executes(context -> execute(
+                                        .executes(context -> applyVIP(
                                                 context.getSource(),
                                                 GameProfileArgumentType.getProfileArgument(context, "playerID"),
                                                 StringArgumentType.getString(context, "type"),
@@ -47,7 +47,7 @@ public class VIPCommand {
         );
     }
 
-    private static int execute(ServerCommandSource source, Collection<GameProfile> players, String type, int amount) {
+    private static int applyVIP(ServerCommandSource source, Collection<GameProfile> players, String type, int amount) {
         if (amount > 12){
             source.sendMessage(Text.literal("❌ 一次最多只能新增 12 期").formatted(Formatting.RED));
             return 0;
