@@ -1,8 +1,8 @@
 package tw.iehow.howsign.util;
 
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 import tw.iehow.howsign.Config;
 import tw.iehow.howsign.HowSign;
 
@@ -14,8 +14,8 @@ import java.time.LocalDate;
 
 
 public class RemainingTime {
-    public static String get(PlayerEntity player) {
-        String playerUUID = player.getUuid().toString();
+    public static String get(Player player) {
+        String playerUUID = player.getUUID().toString();
         long currentTime = System.currentTimeMillis();
         try (Connection connection = HowSign.getConnection()) {
             PreparedStatement selectStatement = connection.prepareStatement("SELECT last_sign_time, remind_enabled, last_sign_date, daily_sign_count FROM sign_data WHERE uuid = ?");
@@ -39,7 +39,7 @@ public class RemainingTime {
                 }
 
                 if (resultSet.getInt("remind_enabled") == 1) {
-                    player.sendMessage(Text.literal("立即 /sign 完成簽到獲得貨幣").formatted(Formatting.GOLD), true);
+                    player.displayClientMessage(Component.literal("立即 /sign 完成簽到獲得貨幣").withStyle(ChatFormatting.GOLD), true);
                 }
             }
         } catch (SQLException e) {

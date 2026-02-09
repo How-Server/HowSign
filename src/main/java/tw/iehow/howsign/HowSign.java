@@ -5,7 +5,7 @@ import eu.pb4.placeholders.api.Placeholders;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import tw.iehow.howsign.commands.SignCommand;
@@ -38,7 +38,7 @@ public class HowSign implements ModInitializer {
 			VIPCommand.register(dispatcher);
 		});
 
-		Placeholders.register(Identifier.of("how", "sign"), (ctx, arg) -> {
+		Placeholders.register(Identifier.fromNamespaceAndPath("how", "sign"), (ctx, arg) -> {
 			if (!ctx.hasPlayer()) return PlaceholderResult.invalid("No player!");
 			return PlaceholderResult.value(RemainingTime.get(ctx.player()));
 		});

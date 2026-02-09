@@ -4,10 +4,10 @@ import com.gmail.sneakdevs.diamondeconomy.DiamondUtils;
 import com.gmail.sneakdevs.diamondeconomy.sql.DatabaseManager;
 import com.gmail.sneakdevs.diamondeconomy.sql.TransactionType;
 import com.mojang.brigadier.CommandDispatcher;
-import net.minecraft.server.command.CommandManager;
-import net.minecraft.server.command.ServerCommandSource;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 import tw.iehow.howsign.Config;
 import tw.iehow.howsign.HowSign;
 
@@ -19,14 +19,14 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 public class SignCommand {
-    public static void register(CommandDispatcher<ServerCommandSource> dispatcher) {
-        dispatcher.register(CommandManager.literal("sign").executes(context -> sign(context.getSource()))
-                    .then(CommandManager.literal("remind").executes(context -> remind(context.getSource()))));
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("sign").executes(context -> sign(context.getSource()))
+                    .then(Commands.literal("remind").executes(context -> remind(context.getSource()))));
     }
 
-    private static int sign(ServerCommandSource source) {
+    private static int sign(CommandSourceStack source) {
         if (source.getPlayer() != null) {
-            UUID playerUUID = source.getPlayer().getUuid();
+            UUID playerUUID = source.getPlayer().getUUID();
             String playerID = source.getPlayer().getName().getString();
             long currentTime = System.currentTimeMillis();
             LocalDate currentDate = LocalDate.now();
@@ -52,22 +52,22 @@ public class SignCommand {
                     }
 
                     if (pastTime < Config.SIGN_INTERVAL) {
-                        source.sendMessage(Text.literal("❌ " + ((Config.SIGN_INTERVAL - pastTime) / 60000) + " 分鐘後才可以簽到").formatted(Formatting.RED));
+                        source.sendSystemMessage(Component.literal("❌ " + ((Config.SIGN_INTERVAL - pastTime) / 60000) + " 分鐘後才可以簽到").withStyle(ChatFormatting.RED));
                         return 1;
                     }
                 }
 
                 if (dailySignCount >= Config.MAX_DAILY_SIGNS) {
-                    source.sendMessage(Text.literal("❌ 今天的簽到已達到上限 " + Config.MAX_DAILY_SIGNS + " 次").formatted(Formatting.RED));
+                    source.sendSystemMessage(Component.literal("❌ 今天的簽到已達到上限 " + Config.MAX_DAILY_SIGNS + " 次").withStyle(ChatFormatting.RED));
                     return 1;
                 }
 
                 if (source.getPlayer().experienceLevel < Config.REQUIRED_EXPERIENCE_LEVEL) {
-                    source.sendMessage(Text.literal("❌ 你需要 " + Config.REQUIRED_EXPERIENCE_LEVEL + " 等才能完成簽到").formatted(Formatting.RED));
+                    source.sendSystemMessage(Component.literal("❌ 你需要 " + Config.REQUIRED_EXPERIENCE_LEVEL + " 等才能完成簽到").withStyle(ChatFormatting.RED));
                     return 1;
                 }
 
-                source.getPlayer().addExperienceLevels(-Config.REQUIRED_EXPERIENCE_LEVEL);
+                source.getPlayer().giveExperienceLevels(-Config.REQUIRED_EXPERIENCE_LEVEL);
 
                 signCount++;
                 dailySignCount++;
@@ -83,9 +83,9 @@ public class SignCommand {
 
                 DatabaseManager dm = DiamondUtils.getDatabaseManager();
                 dm.changeBalance(String.valueOf(playerUUID), TransactionType.INCOME, Config.SIGN_REWARD, "簽到獎勵");
-                source.sendMessage(Text.literal("✅ 簽到成功，已扣除三等經驗！" + Config.SIGN_REWARD + " How已存入銀行").formatted(Formatting.GREEN));
+                source.sendSystemMessage(Component.literal("✅ 簽到成功，已扣除三等經驗！" + Config.SIGN_REWARD + " How已存入銀行").withStyle(ChatFormatting.GREEN));
             } catch (SQLException e) {
-                source.sendMessage(Text.literal("❌ 簽到異常，請聯繫管理員").formatted(Formatting.RED));
+                source.sendSystemMessage(Component.literal("❌ 簽到異常，請聯繫管理員").withStyle(ChatFormatting.RED));
                 return 1;
             }
             return 1;
@@ -93,9 +93,9 @@ public class SignCommand {
         return 0;
     }
 
-    private static int remind(ServerCommandSource source) {
+    private static int remind(CommandSourceStack source) {
         if (source.getPlayer() != null) {
-            UUID playerUUID = source.getPlayer().getUuid();
+            UUID playerUUID = source.getPlayer().getUUID();
             boolean remindEnabled = true;
 
             try (Connection connection = HowSign.getConnection()) {
@@ -113,9 +113,9 @@ public class SignCommand {
                 updateStatement.setString(2, playerUUID.toString());
                 updateStatement.executeUpdate();
 
-                source.sendMessage(Text.literal("提醒功能已" + (newRemindSetting == 1 ? "開啟" : "關閉")).formatted(Formatting.YELLOW));
+                source.sendSystemMessage(Component.literal("提醒功能已" + (newRemindSetting == 1 ? "開啟" : "關閉")).withStyle(ChatFormatting.YELLOW));
             } catch (SQLException e) {
-                source.sendError(Text.literal("❌ 無法更新提醒設置，請聯繫管理員").formatted(Formatting.RED));
+                source.sendFailure(Component.literal("❌ 無法更新提醒設置，請聯繫管理員").withStyle(ChatFormatting.RED));
                 return 1;
             }
         }
