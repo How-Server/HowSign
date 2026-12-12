@@ -39,7 +39,7 @@ public class RemainingTime {
                 }
 
                 if (resultSet.getInt("remind_enabled") == 1) {
-                    player.displayClientMessage(Component.literal("立即 /sign 完成簽到獲得貨幣").withStyle(ChatFormatting.GOLD), true);
+                    player.sendOverlayMessage(Component.literal("立即 /sign 完成簽到獲得貨幣").withStyle(ChatFormatting.GOLD));
                 }
             }
         } catch (SQLException e) {

@@ -38,9 +38,9 @@ public class HowSign implements ModInitializer {
 			VIPCommand.register(dispatcher);
 		});
 
-		Placeholders.register(Identifier.fromNamespaceAndPath("how", "sign"), (ctx, arg) -> {
-			if (!ctx.hasPlayer()) return PlaceholderResult.invalid("No player!");
-			return PlaceholderResult.value(RemainingTime.get(ctx.player()));
+		Placeholders.registerServer(Identifier.fromNamespaceAndPath("how", "sign"), (ctx, arg) -> {
+			if (!ctx.hasServerPlayer()) return PlaceholderResult.invalid("No player!");
+			return PlaceholderResult.value(RemainingTime.get(ctx.serverPlayer()));
 		});
 
 		LOGGER.info("HowSign Load Successfully.");

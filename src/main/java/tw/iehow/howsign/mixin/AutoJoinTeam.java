@@ -28,7 +28,7 @@ public class AutoJoinTeam {
             if (adminTeam == null) {
                 adminTeam = scoreboard.addPlayerTeam(adminName);
                 adminTeam.setDisplayName(Component.nullToEmpty("Admin"));
-                adminTeam.setColor(ChatFormatting.AQUA);
+                adminTeam.setColor(java.util.Optional.of(net.minecraft.world.scores.TeamColor.AQUA));
             }
             scoreboard.addPlayerToTeam(player.getName().getString(), adminTeam);
         } else {

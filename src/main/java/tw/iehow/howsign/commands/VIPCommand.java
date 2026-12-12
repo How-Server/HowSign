@@ -81,7 +81,7 @@ public class VIPCommand {
         dm.changeBalance(uuid, TransactionType.INCOME, totalMoney, "會員 " + vipType + " " + amount + " 期");
 
         long blocks = DataManager.getUserData(UUID.fromString(uuid)).blocks();
-        long newAmount = Mth.clamp(blocks + totalClaimBlocks, 0, Integer.MAX_VALUE);
+        long newAmount = Math.clamp(blocks + totalClaimBlocks, 0, Integer.MAX_VALUE);
         DataManager.updateUserData(UUID.fromString(uuid)).setBlocks(newAmount);
 
         UserManager userManager = LuckPermsProvider.get().getUserManager();

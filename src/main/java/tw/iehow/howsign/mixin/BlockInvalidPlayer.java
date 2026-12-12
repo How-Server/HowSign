@@ -21,9 +21,9 @@ public abstract class BlockInvalidPlayer {
                 boolean expired = ((ServerPlayer) source).getChatSession().hasExpired();
             }catch (Exception e){
                 ServerPlayer serverPlayerEntity = (ServerPlayer) source;
-                serverPlayerEntity.displayClientMessage(Component.literal("您的驗證公鑰已過期，請重新登入（依然出現本錯誤，請參考下方解決方式）").withStyle(ChatFormatting.YELLOW), false);
-                serverPlayerEntity.displayClientMessage(Component.literal("1. 若有安裝 No Chat Reports 模組，請將其移除").withStyle(ChatFormatting.WHITE), false);
-                serverPlayerEntity.displayClientMessage(Component.literal("2. 若使用 EasyMC 等非正規來源的帳號，請購買正版帳號").withStyle(ChatFormatting.WHITE), false);
+                serverPlayerEntity.sendSystemMessage(Component.literal("您的驗證公鑰已過期，請重新登入（依然出現本錯誤，請參考下方解決方式）").withStyle(ChatFormatting.YELLOW));
+                serverPlayerEntity.sendSystemMessage(Component.literal("1. 若有安裝 No Chat Reports 模組，請將其移除").withStyle(ChatFormatting.WHITE));
+                serverPlayerEntity.sendSystemMessage(Component.literal("2. 若使用 EasyMC 等非正規來源的帳號，請購買正版帳號").withStyle(ChatFormatting.WHITE));
                 ci.cancel();
             }
         }

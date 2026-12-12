@@ -1,5 +1,5 @@
 plugins {
-	id 'fabric-loom' version '1.15-SNAPSHOT'
+	id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
 	id 'maven-publish'
 }
 
@@ -37,16 +37,15 @@ loom {
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings loom.officialMojangMappings()
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	modImplementation "eu.pb4:placeholder-api:${project.placeholder_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "eu.pb4:placeholder-api:${project.placeholder_api_version}"
 	implementation 'org.xerial:sqlite-jdbc:3.41.2.2'
-	modImplementation "net.luckperms:api:5.4"
-	modImplementation files('dependencies/diamondeconomy-4.0.0+1.21.11.jar')
-	modImplementation files('dependencies/ItsOurs-1.5.6+1.21.11.jar')
+	implementation "net.luckperms:api:5.4"
+	implementation files('dependencies/diamondeconomy-4.0.0+26.4.jar')
+	implementation files('dependencies/ItsOurs-1.5.12+26.4.jar')
 }
 
 processResources {
@@ -58,7 +57,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	it.options.release = 25
 }
 
 java {
@@ -67,8 +66,8 @@ java {
 	// If you remove this line, sources will not be generated.
 	withSourcesJar()
 
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
